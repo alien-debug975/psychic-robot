@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AlienDebug Project Hub</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Orbitron', sans-serif;
+}
+
+/* BACKGROUND */
+body{
+    min-height:100vh;
+    background:
+      linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.9)),
+      url("20251205_OHR.CopanRuins_EN-US5517813382_UHD_bing.jpg") center/cover fixed no-repeat;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+/* PARTICLES */
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:-1;
+}
+
+/* HEADER */
+header{
+    text-align:center;
+    padding:90px 20px;
+}
+
+header h1{
+    font-size:3.6rem;
+    color:#00fff0;
+    text-shadow:0 0 35px rgba(0,255,255,0.8);
+    animation: glow 3s infinite alternate;
+}
+
+@keyframes glow{
+    from{ text-shadow:0 0 15px #00fff0; }
+    to{ text-shadow:0 0 40px #00c3ff; }
+}
+
+header p{
+    margin-top:15px;
+    font-size:1.1rem;
+    opacity:0.9;
+}
+
+/* GRID */
+.container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:35px;
+    padding:50px;
+}
+
+/* CARDS */
+.card{
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(12px);
+    border-radius:22px;
+    padding:35px 25px;
+    text-align:center;
+    border:1px solid rgba(0,255,255,0.25);
+    transform:translateY(60px);
+    opacity:0;
+    transition:0.6s ease;
+}
+
+.card.show{
+    transform:translateY(0);
+    opacity:1;
+}
+
+.card:hover{
+    transform:translateY(-14px) scale(1.05);
+    box-shadow:0 0 35px rgba(0,255,255,0.6);
+}
+
+.card i{
+    font-size:3.2rem;
+    margin-bottom:18px;
+    color:#00fff0;
+}
+
+.card h2{
+    margin-bottom:12px;
+}
+
+.card p{
+    font-size:0.95rem;
+    opacity:0.85;
+    margin-bottom:22px;
+}
+
+/* BUTTON */
+.card a{
+    display:inline-block;
+    padding:12px 36px;
+    border-radius:40px;
+    background:linear-gradient(135deg,#00fff0,#00c3ff);
+    color:#000;
+    text-decoration:none;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.card a:hover{
+    box-shadow:0 0 25px #00fff0;
+    transform:scale(1.08);
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:35px 20px;
+    background:rgba(0,0,0,0.5);
+    backdrop-filter:blur(8px);
+}
+
+footer h3{
+    margin-bottom:20px;
+    color:#00fff0;
+}
+
+.socials a{
+    font-size:1.9rem;
+    margin:0 14px;
+    animation: float 3s infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-7px);}
+    100%{transform:translateY(0);}
+}
+
+/* MUSIC BUTTON */
+.music-btn{
+    position:fixed;
+    bottom:25px;
+    right:25px;
+    background:#00fff0;
+    color:#000;
+    border:none;
+    padding:14px 18px;
+    border-radius:50%;
+    font-size:1.2rem;
+    cursor:pointer;
+    box-shadow:0 0 20px #00fff0;
+    z-index:10;
+}
+
+/* SOCIAL COLORS */
+.fa-facebook{color:#1877f2}
+.fa-x-twitter{color:#fff}
+.fa-instagram{color:#e1306c}
+.fa-youtube{color:#ff0000}
+.fa-tiktok{color:#00f2ea}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<header>
+    <h1>AlienDebug Project Hub</h1>
+    <p>All my download projects in one place</p>
+</header>
+
+<section class="container">
+    <div class="card"><i class="fa-solid fa-dragon"></i><h2>Anime Downloads</h2><p>Popular anime series and movies.</p><a href="anime hub.html">Visit</a></div>
+    <div class="card"><i class="fa-solid fa-gamepad"></i><h2>Game Downloads</h2><p>PC & mobile games hub.</p><a href="game hub.html">Visit</a></div>
+    <div class="card"><i class="fa-solid fa-futbol"></i><h2>DLS Kits</h2><p>High quality DLS kits.</p><a href="dls kits.html">Visit</a></div>
+    <div class="card"><i class="fa-solid fa-film"></i><h2>Movie Downloads</h2><p>Movies in all genres.</p><a href="movie hub.html">Visit</a></div>
+</section>
+
+<footer>
+    <h3>Follow AlienDebug</h3>
+    <div class="socials">
+        <a href="https://facebook.com/alien-debug"><i class="fab fa-facebook"></i></a>
+        <a href="https://x.com/alien-debug"><i class="fab fa-x-twitter"></i></a>
+        <a href="https://instagram.com/alien-debug"><i class="fab fa-instagram"></i></a>
+        <a href="https://youtube.com/@alien-debug"><i class="fab fa-youtube"></i></a>
+        <a href="https://tiktok.com/@alien-debug"><i class="fab fa-tiktok"></i></a>
+    </div>
+</footer>
+
+<button class="music-btn" onclick="toggleMusic()">
+<i class="fas fa-music"></i>
+</button>
+
+<audio id="bgMusic" loop>
+  <source src="ambient.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* SCROLL REVEAL */
+const cards=document.querySelectorAll('.card');
+window.addEventListener('scroll',()=>{
+  cards.forEach(card=>{
+    const top=card.getBoundingClientRect().top;
+    if(top<window.innerHeight-100){
+      card.classList.add('show');
+    }
+  });
+});
+
+/* MUSIC */
+const music=document.getElementById("bgMusic");
+let playing=false;
+function toggleMusic(){
+  playing?music.pause():music.play();
+  playing=!playing;
+}
+
+/* PARTICLES */
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+canvas.width=innerWidth; canvas.height=innerHeight;
+let p=[];
+for(let i=0;i<80;i++){
+  p.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*2+1,s:Math.random()*0.5+0.2});
+}
+function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="#00fff0";
+  p.forEach(e=>{
+    ctx.beginPath();
+    ctx.arc(e.x,e.y,e.r,0,Math.PI*2);
+    ctx.fill();
+    e.y+=e.s;
+    if(e.y>canvas.height)e.y=0;
+  });
+  requestAnimationFrame(draw);
+}
+draw();
+</script>
+
+</body>
+</html>
